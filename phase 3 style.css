@@ -1,0 +1,117 @@
+:root {
+    --cream: #fff8ed;
+    --soft-pink: #ffd6df;
+    --soft-blue: #cdebf6;
+    --soft-green: #d8f0dc;
+    --coral: #ff7a59;
+    --orange: #ffb347;
+    --dark: #1f1f1f;
+    --gray: #6f6f6f;
+    --white: #ffffff;
+  }
+  
+  body {
+    background-color: var(--cream);
+    color: var(--dark);
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+  }
+  
+  nav {
+    background-color: var(--white);
+    padding: 18px 40px;
+    border-bottom: 2px solid var(--soft-pink);
+  }
+  
+  nav a {
+    color: var(--dark);
+    text-decoration: none;
+    margin-right: 30px;
+    font-weight: 500;
+  }
+  
+  nav a:hover {
+    color: var(--coral);
+  }
+  
+  .active {
+    border-bottom: 3px solid var(--coral);
+    padding-bottom: 6px;
+  }
+  
+  h1 {
+    font-size: 48px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  
+  p {
+    font-size: 18px;
+  }
+  
+  .main-button,
+  button,
+  .btn {
+    background-color: var(--coral);
+    color: var(--white);
+    border: none;
+    border-radius: 14px;
+    padding: 14px 28px;
+    font-size: 18px;
+    text-decoration: none;
+  }
+  
+  .main-button:hover,
+  button:hover,
+  .btn:hover {
+    background-color: var(--orange);
+    color: var(--dark);
+  }
+  
+  .card {
+    background-color: var(--white);
+    border: 2px solid var(--soft-blue);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  }
+  
+  .reflection-card:nth-child(2n) {
+    background-color: var(--soft-pink);
+  }
+  
+  .reflection-card:nth-child(3n) {
+    background-color: var(--soft-blue);
+  }
+  
+  textarea {
+    width: 100%;
+    min-height: 260px;
+    border: 2px solid var(--coral);
+    border-radius: 22px;
+    padding: 20px;
+    font-size: 18px;
+    background-color: var(--white);
+  }
+  
+  textarea:focus {
+    outline: 4px solid var(--soft-pink);
+  }
+  
+  .prompt-button {
+    background-color: var(--white);
+    color: var(--dark);
+    border: 2px solid var(--soft-blue);
+    border-radius: 999px;
+    padding: 12px 22px;
+  }
+  
+  .prompt-button:hover {
+    background-color: var(--soft-blue);
+  }
+  
+  .exit-message {
+    max-width: 700px;
+    margin: 80px auto 40px;
+    text-align: center;
+  }

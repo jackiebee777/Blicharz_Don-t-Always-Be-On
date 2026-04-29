@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Reflect</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+
+  /* COLOR SYSTEM */
+  
+  :root{
+    --cream:#fff8ed;
+    --white:#ffffff;
+    --soft-pink:#ffd6df;
+    --soft-blue:#d9f0ff;
+    --coral:#ff7a59;
+    --dark:#1f1f1f;
+    --gray:#6f6f6f;
+  }
+  
+  /* BASE */
+  
+  body{
+    background:var(--cream);
+    font-family: system-ui, -apple-system, sans-serif;
+    color:var(--dark);
+  }
+  
+  /* NAVBAR */
+  
+  .navbar{
+    background:var(--white);
+    padding:14px 30px;
+    border-bottom:2px solid var(--soft-pink);
+  }
+  
+  .nav-link{
+    font-size:18px;
+    color:var(--dark) !important;
+    margin-right:25px;
+    position:relative;
+  }
+  
+  .nav-link:hover{
+    color:var(--coral) !important;
+  }
+  
+  .navbar-nav.ms-auto .nav-link {
+  font-weight: 500;
+}
+
+  .nav-link.active{
+    font-weight:500;
+  }
+  
+  .nav-link.active::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:100%;
+    height:2px;
+    background:var(--coral);
+  }
+  
+  /* REFLECTION AREA */
+  
+  .reflect-container{
+    padding:50px 20px 35px;
+    max-width:850px;
+  }
+  
+  .prompt-header{
+    font-size:36px;
+    margin-bottom:30px;
+    font-weight:600;
+  }
+  
+  textarea{
+  width:100%;
+  min-height:220px;
+  padding:18px;
+  border:2px solid var(--coral);
+  border-radius:20px;
+  resize:none;
+  font-size:16px;
+  background:var(--white);
+  box-shadow:0 6px 20px rgba(0,0,0,0.06);
+
+  }
+  
+  textarea:focus{
+    outline:4px solid var(--soft-pink);
+  }
+  
+  /* PROMPT BUTTON AREA */
+  
+  .prompt-area{
+    max-width:900px;
+    margin:35px auto 0;
+    text-align:center;
+  }
+  
+  .prompt-row{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:nowrap;
+  }
+  
+  .prompt-btn{
+    border-radius:30px;
+    padding:10px 18px;
+    border:2px solid var(--soft-blue);
+    background:var(--white);
+    color:var(--dark);
+    transition:.2s;
+    white-space:nowrap;
+    min-width:210px;
+  }
+  
+  .prompt-btn:hover{
+    background:var(--soft-blue);
+  }
+  
+  .prompt-btn.active{
+    background:var(--coral);
+    color:white;
+    border:2px solid var(--coral);
+  }
+  
+  /* REFRESH */
+  
+  .refresh{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:16px;
+  font-size:15px;
+  color:var(--dark);
+  background:var(--soft-pink);
+  border:2px solid var(--coral);
+  border-radius:30px;
+  padding:8px 16px;
+  text-decoration:none;
+}
+
+.refresh:hover{
+  background:var(--coral);
+  color:var(--white);
+}
+  
+  /* BUTTONS */
+  
+  .finish-btn{
+    background:var(--coral);
+    color:white;
+    border:none;
+    padding:14px 28px;
+    font-size:18px;
+    margin-top:35px;
+    border-radius:14px;
+  }
+  
+  .finish-btn:hover{
+    background:#ff946f;
+    color:var(--dark);
+  }
+  
+  /* MOBILE */
+  
+  @media (max-width: 800px){
+    .prompt-row{
+      flex-wrap:wrap;
+    }
+  
+    .prompt-btn{
+      min-width:100%;
+    }
+  }
+  
+  </style>
+
+</head>
+
+
+
+<body>
+
+
+
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+  
+      <a class="navbar-brand" href="index.html"></a>
+  
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+      <div class="collapse navbar-collapse" id="navbarNav">
+  
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+  
+          <li class="nav-item">
+            <a class="nav-link active" href="reflect.html">Reflect</a>
+          </li>
+        </ul>
+  
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="exit.html">Exit</a>
+          </li>
+        </ul>
+  
+      </div>
+    </div>
+  </nav>
+
+
+
+<div class="container reflect-container text-center">
+
+
+<h1 id="promptTitle" class="prompt-header">
+What has held your attention today?
+</h1>
+
+
+<textarea placeholder="Type your reflection here..."></textarea>
+
+
+<div class="prompt-area">
+
+  <p class="mt-4">
+    Need inspiration? Try one of these:
+  </p>
+
+  <div class="prompt-row">
+
+    <button class="prompt-btn" data-prompt="What distracted you?">
+      What distracted you?
+    </button>
+
+    <button class="prompt-btn" data-prompt="How do you feel?">
+      How do you feel?
+    </button>
+
+    <button class="prompt-btn" data-prompt="What brought you peace?">
+      What brought you peace?
+    </button>
+
+  </div>
+
+</div>
+
+
+<button onclick="rerollPrompts()" class="btn btn-link refresh">
+  <i class="bi bi-arrow-repeat me-1"></i>
+  Refresh prompts
+</button>
+
+
+
+<br>
+
+
+<button class="btn finish-btn btn-lg" onclick="saveReflection()">
+  Finish Reflection
+</button>
+
+
+</div>
+
+
+
+<script>
+
+const prompts = [
+
+"What distracted you?",
+"How do you feel?",
+"What brought you peace?",
+"What held your attention?",
+"What made today feel slow?",
+"What pulled you away from focus?",
+"What helped you feel present?",
+"What did you notice today?",
+"What felt meaningful?",
+"What do you want more of?"
+
+];
+
+
+
+const header = document.getElementById("promptTitle");
+
+const buttons = document.querySelectorAll(".prompt-btn");
+
+
+
+buttons.forEach(button => {
+
+button.addEventListener("click", () => {
+
+buttons.forEach(btn => btn.classList.remove("active"));
+
+button.classList.add("active");
+
+header.textContent = button.dataset.prompt;
+
+});
+
+});
+
+
+
+function rerollPrompts(){
+
+function randomPrompt(){
+
+return prompts[Math.floor(Math.random()*prompts.length)];
+
+}
+
+buttons.forEach(button=>{
+
+button.textContent = randomPrompt();
+
+button.dataset.prompt = button.textContent;
+
+button.classList.remove("active");
+
+});
+
+}
+
+</script>
+
+<script>
+
+  function saveReflection(){
+  
+  const text = document.querySelector("textarea").value;
+  
+  localStorage.setItem("reflection", text);
+  
+  window.location.href = "exit.html";
+  
+  }
+  
+  </script>
+
+
+</body>
+
+</html>

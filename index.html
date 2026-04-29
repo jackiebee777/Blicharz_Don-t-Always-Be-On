@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>DABO Phase 3</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+
+    /* COLOR SYSTEM */
+    
+    :root{
+    --cream:#fff8ed;
+    --white:#ffffff;
+    --soft-pink:#ffd6df;
+    --soft-blue:#d9f0ff;
+    --soft-green:#dff5e4;
+    --coral:#ff7a59;
+    --dark:#1f1f1f;
+    --gray:#6f6f6f;
+    }
+    
+    /* BASE */
+
+    .card-meta{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--gray);
+  margin-top:14px;
+}
+
+.community-label{
+  font-size:14px;
+  color:var(--gray);
+  margin-bottom:14px;
+}
+
+.hero-heading{
+  font-size:42px;
+  line-height:1.1;
+  margin-bottom:22px;
+  font-weight:650;
+}
+    
+    body{
+    background:var(--cream);
+    font-family: system-ui, -apple-system, sans-serif;
+    color:var(--dark);
+    }
+    
+    /* NAVBAR */
+    
+    .navbar{
+    background:var(--white);
+    padding:14px 30px;
+    border-bottom:2px solid var(--soft-pink);
+    }
+    
+    .nav-link{
+    font-size:18px;
+    color:var(--dark) !important;
+    margin-right:25px;
+    position:relative;
+    }
+    
+    .nav-link:hover{
+    color:var(--coral) !important;
+    }
+    
+    /* active page indicator */
+    
+    .nav-link.active{
+    font-weight:500;
+    }
+    
+    .nav-link.active::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:100%;
+    height:2px;
+    background:var(--coral);
+    }
+    
+    /* HERO */
+    
+    .hero{
+    padding:70px 20px;
+    }
+    
+    /* COLLAGE GRID */
+    
+    .post-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:18px;
+    }
+    
+    /* reflection cards */
+    
+    .mini-card{
+    background:var(--white);
+    padding:18px;
+    border-radius:18px;
+    font-size:14px;
+    line-height:1.5;
+    box-shadow:0 6px 20px rgba(0,0,0,0.06);
+    min-height:120px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    }
+    
+    /* subtle color variation for cards */
+    
+    .mini-card:nth-child(2n){
+    background:var(--soft-pink);
+    }
+    
+    .mini-card:nth-child(3n){
+    background:var(--soft-blue);
+    }
+    
+    /* prompt label */
+    
+    .prompt-title{
+    font-size:13px;
+    opacity:.6;
+    margin-bottom:6px;
+    }
+    
+    /* right text section */
+    
+    .hero-text{
+    font-size:30px;
+    line-height:1.4;
+    max-width:520px;
+    }
+    
+    .cta-text{
+    font-size:22px;
+    margin-top:40px;
+    }
+    
+    /* PRIMARY BUTTON (important hierarchy fix) */
+    
+    .reflect-btn{
+    background:var(--coral);
+    color:white;
+    border:none;
+    padding:14px 28px;
+    font-size:18px;
+    margin-top:15px;
+    border-radius:14px;
+    transition:0.2s;
+    }
+    
+    .reflect-btn:hover{
+    background:#ff946f;
+    color:var(--dark);
+    }
+    
+    /* PROMPT BUTTONS (secondary) */
+    
+    .prompt-button{
+    background:var(--white);
+    color:var(--dark);
+    border:2px solid var(--soft-blue);
+    border-radius:999px;
+    padding:10px 20px;
+    font-size:14px;
+    transition:0.2s;
+    }
+    
+    .prompt-button:hover{
+    background:var(--soft-blue);
+    }
+    
+    /* TEXTAREA */
+    
+    textarea{
+    width:100%;
+    min-height:260px;
+    border:2px solid var(--coral);
+    border-radius:20px;
+    padding:18px;
+    font-size:16px;
+    background:var(--white);
+    }
+    
+    textarea:focus{
+    outline:4px solid var(--soft-pink);
+    }
+    
+    /* EXIT PAGE */
+    
+    .exit-message{
+    max-width:700px;
+    margin:80px auto 40px;
+    text-align:center;
+    }
+    
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+
+    <a class="navbar-brand" href="index.html"></a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <!-- LEFT SIDE -->
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" href="index.html">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="reflect.html">Reflect</a>
+        </li>
+      </ul>
+
+      <!-- RIGHT SIDE (EXIT) -->
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="exit.html">Exit</a>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+</div>
+
+</nav>
+
+
+
+<div class="container hero">
+
+    <div class="row align-items-center g-5">
+  
+      <!-- LEFT COMMUNITY REFLECTIONS -->
+  
+      <div class="col-md-6">
+  
+        <p class="community-label">
+          Recent reflections from other users
+        </p>
+  
+        <div class="post-grid">
+  
+          <div class="mini-card">
+            <div>
+              <div class="prompt-title">What brought you peace?</div>
+              I sat in my car for a few extra minutes listening to music before going inside.
+            </div>
+            <div class="card-meta">
+              <span>Anonymous</span>
+              <span>1 hr</span>
+            </div>
+          </div>
+  
+          <div class="mini-card">
+            <div>
+              <div class="prompt-title">What did you notice today?</div>
+              The sky looked pink on my walk home and everyone seemed quieter than usual.
+            </div>
+            <div class="card-meta">
+              <span>Maya</span>
+              <span>3 hr</span>
+            </div>
+          </div>
+  
+          <div class="mini-card">
+            <div>
+              <div class="prompt-title">What felt meaningful?</div>
+              Helping someone carry their groceries made the day feel a little softer.
+            </div>
+            <div class="card-meta">
+              <span>Anonymous</span>
+              <span>1d</span>
+            </div>
+          </div>
+  
+          <div class="mini-card">
+            <div>
+              <div class="prompt-title">What distracted you?</div>
+              I kept checking my phone even when I did not need to.
+            </div>
+            <div class="card-meta">
+              <span>Jordan</span>
+              <span>2d</span>
+            </div>
+          </div>
+  
+          <div class="mini-card">
+            <div>
+              <div class="prompt-title">How do you feel?</div>
+              A little overwhelmed, but proud I finished what I started.
+            </div>
+            <div class="card-meta">
+              <span>Anonymous</span>
+              <span>3d</span>
+            </div>
+          </div>
+  
+          <div class="mini-card" id="userReflectionCard">
+            <div>
+              <div class="prompt-title">Your shared reflection</div>
+              <span id="userReflectionText">
+                Your reflection can appear here after you share it.
+              </span>
+            </div>
+            <div class="card-meta">
+                <span id="userNameDisplay">You</span>
+              <span id="timeDisplay">Just now</span>
+            </div>
+          </div>
+  
+        </div>
+  
+      </div>
+  
+      <!-- RIGHT TEXT -->
+  
+      <div class="col-md-6">
+  
+        <h1 class="hero-heading">
+          Take one moment to notice your day.
+        </h1>
+  
+        <p class="hero-text">
+          This is a short reflection space for writing down one thought, feeling, or moment from your day. Instead of scrolling longer, pause for a minute and notice where your attention has been.
+        </p>
+  
+        <p class="cta-text">
+          Start with one simple reflection.
+        </p>
+  
+        <a href="reflect.html" class="btn reflect-btn btn-lg">
+          Pause and Reflect
+        </a>
+  
+      </div>
+  
+    </div>
+  
+  </div>
+
+  <script>
+    const sharedReflection = localStorage.getItem("sharedReflection");
+    const sharedName = localStorage.getItem("sharedName");
+    
+    if(sharedReflection){
+      document.getElementById("userReflectionText").textContent = sharedReflection;
+    }
+    
+    if(sharedName){
+      document.getElementById("userNameDisplay").textContent = sharedName;
+    }
+    </script>
+
+</body>
+
+</html>
